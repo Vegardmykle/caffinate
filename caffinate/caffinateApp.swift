@@ -25,15 +25,8 @@ struct caffinateApp: App {
                     
                 }
                 Button("QUIT"){
-                    if(caffinated ==true){
-                        stopcaffinate()
-                    }
-                    NSApplication.shared.terminate(nil)
+                    quit()
                 }
-                
-                
-                
-                
             }
     }
     
