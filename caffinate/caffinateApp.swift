@@ -24,6 +24,12 @@ struct caffinateApp: App {
                     togglecaffinate()
                     
                 }
+                Button("QUIT"){
+                    if(caffinated ==true){
+                        stopcaffinate()
+                    }
+                    NSApplication.shared.terminate(nil)
+                }
                 
                 
                 
@@ -53,5 +59,11 @@ struct caffinateApp: App {
         task? .terminate()
         task = nil
         caffinated = false
+    }
+    func quit(){
+        if (caffinated == true){
+            stopcaffinate()
+        }
+        NSApplication.shared.terminate(nil)
     }
 }
