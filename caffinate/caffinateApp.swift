@@ -6,16 +6,52 @@
 //
 
 import SwiftUI
-import CoreData
 
 @main
-struct caffinateApp: App {
-    let persistenceController = PersistenceController.shared
 
-    var body: some Scene {
-        WindowGroup {
-            ContentView()
-                .environment(\.managedObjectContext, persistenceController.container.viewContext)
+
+struct caffinateApp: App {
+    
+    @State private var caffinated = false
+    @State private var task: Process?
+    
+    var body: some Scene{
+        MenuBarExtra(
+            caffinated ? "caffinated" : "not caffinated",
+            systemImage: caffinated ? "cup.and.heat.waves" : "cup.and.saucer"){
+                
+                Button(caffinated ? "Stop" : "Start"){
+                    togglecaffinate()
+                    
+                }
+                
+                
+                
+                
+            }
+    }
+    
+    func togglecaffinate(){
+        if (caffinated == false){
+            startcaffinate()
+            print("sjekk")
         }
+        else{
+            stopcaffinate()
+        }
+    }
+    func startcaffinate(){
+        let p = Process()
+        p.executableURL = URL(fileURLWithPath: "/usr/bin/caffeinate")
+        p.arguments = ["-d"]
+        
+        try? p.run()
+        task = p
+        caffinated = true
+    }
+    func stopcaffinate(){
+        task? .terminate()
+        task = nil
+        caffinated = false
     }
 }
